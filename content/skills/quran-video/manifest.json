@@ -1,0 +1,68 @@
+{
+  "id": "telawa-universal-quran-video-skill",
+  "name": "Telawa Universal Quran Video Skill",
+  "subtitle": "Professional Quran video production standards for every AI model.",
+  "version": "1.0.0",
+  "published": "2026-12-05",
+  "updated": "2026-12-05",
+  "author": "Telawa.org",
+  "homepage": "https://telawa.org/skills/quran-video",
+  "license": "Free to use, copy, adapt and redistribute with attribution to Telawa.org.",
+  "language": "en",
+  "primary": "SKILL.md",
+  "changelog": "CHANGELOG.md",
+  "groups": [
+    {
+      "id": "integrity",
+      "title": "Integrity and priority",
+      "description": "Non-negotiable requirements. Read before any production decision.",
+      "docs": ["quran-integrity", "prohibited-practices"]
+    },
+    {
+      "id": "direction",
+      "title": "Art direction and image",
+      "description": "How the frame is designed, shot, lit, graded and sourced.",
+      "docs": [
+        "art-direction",
+        "visual-composition",
+        "cinematography",
+        "color-grading",
+        "background-selection",
+        "visual-styles"
+      ]
+    },
+    {
+      "id": "text",
+      "title": "Text and motion",
+      "description": "Arabic typography, translation layout and motion design.",
+      "docs": ["quranic-typography", "translation-design", "motion-design", "transitions"]
+    },
+    {
+      "id": "sound",
+      "title": "Sound and timing",
+      "description": "Recitation handling, audio treatment and synchronization.",
+      "docs": ["audio-engineering", "synchronization"]
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery",
+      "description": "Platform standards, accessibility and export specifications.",
+      "docs": ["social-media-standards", "accessibility", "export-standards"]
+    },
+    {
+      "id": "process",
+      "title": "Process and verification",
+      "description": "Workflow, acceptance criteria and failure recovery.",
+      "docs": ["production-workflow", "quality-assurance", "troubleshooting"]
+    }
+  ],
+  "examples": ["prompts", "production-briefs"],
+  "downloads": {
+    "primaryMarkdown": "SKILL.md",
+    "primaryText": "skill.txt",
+    "completeMarkdown": "complete-skill.md",
+    "completeText": "complete-skill.txt",
+    "metadata": "metadata.json",
+    "archive": "telawa-quran-video-skill-1.0.0.zip"
+  }
+}

@@ -22,6 +22,7 @@ import {
   BookMarked,
   BookCheck,
   ChevronDown,
+  Clapperboard,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -42,6 +43,7 @@ const navItems = [
   { href: "/prayer-times", labelKey: "prayerTimes", icon: Clock },
   { href: "/qibla", labelKey: "qibla", icon: Compass },
   { href: "/search", labelKey: "search", icon: Search },
+  { href: "/skills/quran-video", labelKey: "quranVideoSkill", icon: Clapperboard },
   { href: "/bookmarks", labelKey: "bookmarks", icon: Bookmark },
   { href: "/settings", labelKey: "settings", icon: Settings },
 ];
@@ -63,6 +65,7 @@ const overflowNavItems = primaryNavItems.filter((item) => item.wideOnly);
 const toolNavItems = [
   { href: "/prayer-times", labelKey: "prayerTimes", icon: Clock },
   { href: "/qibla", labelKey: "qibla", icon: Compass },
+  { href: "/skills/quran-video", labelKey: "quranVideoSkill", icon: Clapperboard },
 ];
 
 const isActive = (pathname: string, href: string) =>

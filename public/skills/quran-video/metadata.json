@@ -1,0 +1,345 @@
+{
+  "id": "telawa-universal-quran-video-skill",
+  "name": "Telawa Universal Quran Video Skill",
+  "subtitle": "Professional Quran video production standards for every AI model.",
+  "description": "Model-agnostic instructions, production rules and quality-assurance criteria for producing professional Quran videos with any AI model or agent. Covers Quranic integrity, art direction, Arabic typography, motion design, audio engineering, synchronization, platform delivery and acceptance testing.",
+  "version": "1.0.0",
+  "published": "2026-12-05",
+  "updated": "2026-12-05",
+  "author": "Telawa.org",
+  "homepage": "https://telawa.org/skills/quran-video",
+  "license": "Free to use, copy, adapt and redistribute with attribution to Telawa.org.",
+  "language": "en",
+  "format": "markdown",
+  "compatibility": {
+    "modelAgnostic": true,
+    "providerNeutral": true,
+    "requiresApiKey": false,
+    "requiresAuthentication": false,
+    "requiresTools": false,
+    "note": "Plain Markdown with no provider-specific constructs. Includes capability-awareness instructions so a model can scope what it promises to what it can actually do. Cross-model behaviour has not been empirically tested on every provider."
+  },
+  "entrypoints": {
+    "primary": "SKILL.md",
+    "primaryText": "skill.txt",
+    "complete": "complete-skill.md",
+    "completeText": "complete-skill.txt",
+    "archive": "telawa-quran-video-skill-1.0.0.zip"
+  },
+  "structure": {
+    "primary": "SKILL.md",
+    "references": [
+      {
+        "group": "integrity",
+        "title": "Integrity and priority",
+        "documents": [
+          {
+            "slug": "quran-integrity",
+            "file": "references/quran-integrity.md",
+            "title": "Quranic Integrity",
+            "summary": "The highest-priority reference in this Skill. Nothing in art direction, motion, audio, or delivery may override anything here. If a requirement in this document cannot be satisfied, the production stops and the problem is disclosed."
+          },
+          {
+            "slug": "prohibited-practices",
+            "file": "references/prohibited-practices.md",
+            "title": "Prohibited Practices",
+            "summary": "The final gate. Read this list before delivering anything. A single unresolved item here blocks delivery, regardless of how good the rest of the production is."
+          }
+        ]
+      },
+      {
+        "group": "direction",
+        "title": "Art direction and image",
+        "documents": [
+          {
+            "slug": "art-direction",
+            "file": "references/art-direction.md",
+            "title": "Professional Art Direction",
+            "summary": "How to decide what a Quran video looks like, and how to keep that decision coherent from the first frame to the last. Composition mechanics live in `visual-composition.md`; camera and light in `cinematography.md`; palette in `color-grading.md`."
+          },
+          {
+            "slug": "visual-composition",
+            "file": "references/visual-composition.md",
+            "title": "Visual Composition",
+            "summary": "Frame geometry, text placement, and layout mechanics. Creative direction is in `art-direction.md`; platform crops in `social-media-standards.md`."
+          },
+          {
+            "slug": "cinematography",
+            "file": "references/cinematography.md",
+            "title": "Cinematography",
+            "summary": "Choosing, shooting, or generating the moving image behind the verse: lens, camera, light, exposure, and movement. Palette and grading are in `color-grading.md`; sourcing and licensing in `background-selection.md`."
+          },
+          {
+            "slug": "color-grading",
+            "file": "references/color-grading.md",
+            "title": "Color Grading",
+            "summary": "Palette, contrast, and the separation between text and background. Composition is in `visual-composition.md`; camera and light in `cinematography.md`."
+          },
+          {
+            "slug": "background-selection",
+            "file": "references/background-selection.md",
+            "title": "Background and Asset Selection",
+            "summary": "Choosing, generating, licensing, and inspecting everything that sits behind the verse. Camera and light criteria are in `cinematography.md`; styles in `visual-styles.md`."
+          },
+          {
+            "slug": "visual-styles",
+            "file": "references/visual-styles.md",
+            "title": "Cinematic Visual Styles",
+            "summary": "A creative library, not a template set. Each entry describes a direction and its failure modes. Use it to choose a direction, to keep a batch coherent, and to know what \"done well\" means for that direction. Never reproduce a style frame-for-frame across videos."
+          }
+        ]
+      },
+      {
+        "group": "text",
+        "title": "Text and motion",
+        "documents": [
+          {
+            "slug": "quranic-typography",
+            "file": "references/quranic-typography.md",
+            "title": "Quranic Typography",
+            "summary": "The most failure-prone part of Quran video production, and the most detailed reference in this Skill. Read it in full before rendering any Arabic text. Integrity rules for the text itself are in `quran-integrity.md`; translation layout in `translation-design.md`."
+          },
+          {
+            "slug": "translation-design",
+            "file": "references/translation-design.md",
+            "title": "Translation and Multilingual Presentation",
+            "summary": "Designing videos that carry a translation of the meanings alongside the Arabic. Integrity rules for translations are in `quran-integrity.md` §8; type mechanics in `quranic-typography.md`."
+          },
+          {
+            "slug": "motion-design",
+            "file": "references/motion-design.md",
+            "title": "Motion Design and Animation",
+            "summary": "How things move. Transitions between verses and scenes are in `transitions.md`; timing against the recitation is in `synchronization.md`."
+          },
+          {
+            "slug": "transitions",
+            "file": "references/transitions.md",
+            "title": "Transitions",
+            "summary": "Moving between verses, between background shots, and in and out of the video. Motion within a shot is in `motion-design.md`."
+          }
+        ]
+      },
+      {
+        "group": "sound",
+        "title": "Sound and timing",
+        "documents": [
+          {
+            "slug": "audio-engineering",
+            "file": "references/audio-engineering.md",
+            "title": "Audio Engineering",
+            "summary": "Handling the recitation: selection, assessment, levelling, and export. Integrity limits are in `quran-integrity.md` §5–6 and override anything here. Timing against text is in `synchronization.md`."
+          },
+          {
+            "slug": "synchronization",
+            "file": "references/synchronization.md",
+            "title": "Audio and Text Synchronization",
+            "summary": "Making what is on screen match what is heard. Never fabricate a timestamp. Audio handling is in `audio-engineering.md`; motion in `motion-design.md`."
+          }
+        ]
+      },
+      {
+        "group": "delivery",
+        "title": "Delivery",
+        "documents": [
+          {
+            "slug": "social-media-standards",
+            "file": "references/social-media-standards.md",
+            "title": "Social Media Production Standards",
+            "summary": "Platform-shaped delivery: aspect ratios, safe zones, durations, and compression resilience. Codec detail is in `export-standards.md`."
+          },
+          {
+            "slug": "accessibility",
+            "file": "references/accessibility.md",
+            "title": "Accessibility",
+            "summary": "Making the video usable by viewers with low vision, colour vision deficiency, hearing loss, vestibular sensitivity, or photosensitive epilepsy — and, in practice, by everyone watching on a phone in daylight."
+          },
+          {
+            "slug": "export-standards",
+            "file": "references/export-standards.md",
+            "title": "Technical Export Standards",
+            "summary": "Resolution, frame rate, codecs, bitrate, colour, and deliverables. Tool-independent: any renderer may be used. Platform-shaped choices are in `social-media-standards.md`."
+          }
+        ]
+      },
+      {
+        "group": "process",
+        "title": "Process and verification",
+        "documents": [
+          {
+            "slug": "production-workflow",
+            "file": "references/production-workflow.md",
+            "title": "Production Workflow",
+            "summary": "The twenty-one steps, in order, with what each one requires and what it must produce. Steps 3, 4, and 14–19 MUST NOT be skipped or merged."
+          },
+          {
+            "slug": "quality-assurance",
+            "file": "references/quality-assurance.md",
+            "title": "Quality Assurance and Acceptance Criteria",
+            "summary": "The gate before delivery. Run the checks, classify the defects, score the work, and report all three honestly."
+          },
+          {
+            "slug": "troubleshooting",
+            "file": "references/troubleshooting.md",
+            "title": "Troubleshooting",
+            "summary": "Symptom-first diagnosis. Find the symptom, confirm the cause, apply the fix, then re-run the affected QA checks."
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "slug": "prompts",
+        "file": "examples/prompts.md",
+        "title": "Example Prompts"
+      },
+      {
+        "slug": "production-briefs",
+        "file": "examples/production-briefs.md",
+        "title": "Production Briefs"
+      }
+    ],
+    "changelog": "CHANGELOG.md"
+  },
+  "stats": {
+    "documents": 24,
+    "references": 20,
+    "words": 39692
+  },
+  "files": [
+    {
+      "file": "SKILL.md",
+      "bytes": 17657,
+      "sha256": "422f3c66d3cb59530f3ee5bb1aea35a2e44e1285cb5b23e2579ad97e0935120a"
+    },
+    {
+      "file": "skill.txt",
+      "bytes": 18704,
+      "sha256": "5c8bdf0c2a3eb7d5f4c0cd191b303da1375b2dae4ea20d07a8c1b67f9af4454d"
+    },
+    {
+      "file": "references/quran-integrity.md",
+      "bytes": 14614,
+      "sha256": "0cf468d7d21b0655fe7c3f8fa31ddad70ba0762b998a4ebb53fe4cfc5b86b48e"
+    },
+    {
+      "file": "references/prohibited-practices.md",
+      "bytes": 10553,
+      "sha256": "e347b30770cca37f2afab71f8896096f9279cd41c6ec18890fd87049607ae52a"
+    },
+    {
+      "file": "references/art-direction.md",
+      "bytes": 9567,
+      "sha256": "0440c9d3cfe6c1f974047ed7b6b464d6565b6542d63788ce367ee90abb25506f"
+    },
+    {
+      "file": "references/visual-composition.md",
+      "bytes": 8403,
+      "sha256": "9951e42925fa9f38ae6ad0b47155a2277d971590ffbd689a920d7525fab969a7"
+    },
+    {
+      "file": "references/cinematography.md",
+      "bytes": 9153,
+      "sha256": "f0d55ee0c0f354494374ea92e2152e87e99cf28706a8f96add2fac442c9e6e68"
+    },
+    {
+      "file": "references/color-grading.md",
+      "bytes": 7651,
+      "sha256": "f8040ee34a6329b48bc05faae658df757065749bda196f06e21fee651a203fa7"
+    },
+    {
+      "file": "references/background-selection.md",
+      "bytes": 8751,
+      "sha256": "eca9693edb5a1b5323ee10c3f5811967cf493d678e90718291ebaa6d93ce0589"
+    },
+    {
+      "file": "references/visual-styles.md",
+      "bytes": 19725,
+      "sha256": "6e21eaff312183f661cc856c900c18e564a71f8040d3c57e81914d5ed866ae23"
+    },
+    {
+      "file": "references/quranic-typography.md",
+      "bytes": 16734,
+      "sha256": "e6f5c4e9b737d7f993586fd9e80df7bedeb7b8a428ef10cfd07ea67337b9e879"
+    },
+    {
+      "file": "references/translation-design.md",
+      "bytes": 7795,
+      "sha256": "68e23d55254747280236672c6e45d739f0ce38b664c731d780acba651a7676c8"
+    },
+    {
+      "file": "references/motion-design.md",
+      "bytes": 9191,
+      "sha256": "cd0b4325da068fbd6ee5a687ebdb19ee73a00af294bb58afaedd61188806ae2e"
+    },
+    {
+      "file": "references/transitions.md",
+      "bytes": 5309,
+      "sha256": "0f8b99ae91416bf84759cece8996a4d6c46c00814adeb462adee10c632e6da93"
+    },
+    {
+      "file": "references/audio-engineering.md",
+      "bytes": 9675,
+      "sha256": "e500a902401b74780ff57dd4a33b66a74f25dd3a289d32775517adf6f8f1eaa3"
+    },
+    {
+      "file": "references/synchronization.md",
+      "bytes": 8553,
+      "sha256": "5fd5ae9a6155b3a8e780c8541ca176dc0e0bc0960b78d8ac41383c3a61350d56"
+    },
+    {
+      "file": "references/social-media-standards.md",
+      "bytes": 9418,
+      "sha256": "b1aad6b7a3e752d45266e0760bc564ddc7113b74b2b1384939d323852e833f4e"
+    },
+    {
+      "file": "references/accessibility.md",
+      "bytes": 5668,
+      "sha256": "e11f0606193d3411fba6d5f421f4d2f8f1b5477ff8f70c91e947100c87931561"
+    },
+    {
+      "file": "references/export-standards.md",
+      "bytes": 8611,
+      "sha256": "785ad74bf6ea36cce3fb0ecd0d2a9c0b79ee1a4d5fd95bbf3b80d83de32fbb45"
+    },
+    {
+      "file": "references/production-workflow.md",
+      "bytes": 10378,
+      "sha256": "80d17eb1dfbf527e3a3eba4c9e586598218a8623fcee554a0fdd510e34614b3b"
+    },
+    {
+      "file": "references/quality-assurance.md",
+      "bytes": 12485,
+      "sha256": "b1cb060bd424c92f88b846cf8644ea804cdabf3e0a9a4c225b0eb4601e8653f3"
+    },
+    {
+      "file": "references/troubleshooting.md",
+      "bytes": 11177,
+      "sha256": "8d8d50c63131af570ac1ed92aafbe6e9b69aa3af87d95193f37b60111f35e07f"
+    },
+    {
+      "file": "examples/prompts.md",
+      "bytes": 11504,
+      "sha256": "93c19a589bdcb650bb44cd3b650325257fd7182fc1d1b1422890de63ebec2a9f"
+    },
+    {
+      "file": "examples/production-briefs.md",
+      "bytes": 12127,
+      "sha256": "3ca611f62e3c59e454b91d162bbcc2a2b95e2789e4855a09726554c30e7c0c52"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "bytes": 3534,
+      "sha256": "5d74a264e5024330e8b09158cc51200a9fb87823c77e97f53d9f01cbf41f0125"
+    },
+    {
+      "file": "complete-skill.md",
+      "bytes": 250589,
+      "sha256": "ebdb7c3695ba8a5fed564e9103b3f50a772409e4b33922e9a3ac636494197a59"
+    },
+    {
+      "file": "complete-skill.txt",
+      "bytes": 252659,
+      "sha256": "18abb42e397fae769e2b15a8ded79291b85d95789b0fbd24ba138623239ba7cb"
+    }
+  ]
+}

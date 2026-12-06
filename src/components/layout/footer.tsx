@@ -31,6 +31,7 @@ const linkGroups = [
     links: [
       { href: "/developers", label: "واجهة المطورين (API)" },
       { href: "/mcp", label: "خادم MCP" },
+      { href: "/skills/quran-video", label: "مهارة فيديو القرآن" },
     ],
   },
 ];

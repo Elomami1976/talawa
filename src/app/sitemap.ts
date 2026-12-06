@@ -3,6 +3,11 @@ import { prisma } from "@/lib/prisma";
 import { RECITER_PROFILES } from "@/lib/reciters-data";
 import { duaCategories } from "@/lib/duas-data";
 import { APP_URL } from "@/lib/seo";
+import {
+  getExampleDocs,
+  getReferenceDocs,
+  SKILL_ROUTE,
+} from "@/lib/skill";
 
 const BASE_URL = APP_URL;
 
@@ -92,6 +97,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
+      url: `${BASE_URL}${SKILL_ROUTE}`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${BASE_URL}/support`,
       lastModified: LAST_MODIFIED,
       changeFrequency: "yearly",
@@ -138,6 +149,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  // Quran Video Skill: the overview page plus one page per reference and
+  // example document. All statically rendered from the canonical Markdown.
+  const skillRoutes: MetadataRoute.Sitemap = [
+    ...getReferenceDocs().map((doc) => ({
+      url: `${BASE_URL}${SKILL_ROUTE}/references/${doc.slug}`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
+    ...getExampleDocs().map((doc) => ({
+      url: `${BASE_URL}${SKILL_ROUTE}/examples/${doc.slug}`,
+      lastModified: LAST_MODIFIED,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
+  ];
+
   // NOTE: intentionally excluded - these are not canonical content:
   //   /search       -> noindex (search UI, no value to crawl)
   //   /bookmarks    -> user-private, blocked in robots.txt
@@ -146,6 +174,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   //   /api/*        -> JSON endpoints
   //   /_next/*      -> build assets
 
-  return [...staticRoutes, ...surahRoutes, ...reciterRoutes, ...duaRoutes];
+  return [
+    ...staticRoutes,
+    ...surahRoutes,
+    ...reciterRoutes,
+    ...duaRoutes,
+    ...skillRoutes,
+  ];
 }
 

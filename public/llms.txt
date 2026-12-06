@@ -34,8 +34,23 @@ The canonical origin is https://telawa.org (no `www`). Content is bilingual (Ara
 - [Contact](https://telawa.org/contact): Contact form and email (info@telawa.org).
 - [Developers](https://telawa.org/developers): Free public REST API (`/api/v1`), no API key required. Endpoints: surahs, ayahs (incl. random), translations, tafsirs, reciters, duas, qibla, search.
 - [MCP server](https://telawa.org/mcp): Model Context Protocol server for AI assistants. Hosted endpoint: `https://telawa.org/api/mcp` (no API key). Tools: list_surahs, get_surah, get_ayah, random_ayah, search_quran, list_reciters, list_duas, qibla.
+- [Quran Video Skill](https://telawa.org/skills/quran-video): The Telawa Universal Quran Video Skill - a free, model-agnostic instruction set (v1.0.0, 24 documents, ~40,000 words) telling any AI model or agent how to produce professional Quran videos. Covers Quranic integrity, art direction, cinematography, Arabic/Uthmani typography, motion design, colour grading, background and asset selection, audio engineering, audio-text synchronization, translation layout, 15 documented visual styles, platform standards, accessibility, export specifications, a 21-step production workflow, a pass/fail quality-assurance checklist and explicit prohibited practices. No API key, no account, no provider lock-in.
 - [Support](https://telawa.org/support): Why the project needs donations (hosting, database, audio bandwidth, maintenance) and how to contribute. The site is free, ad-free, and collects no personal data. Page content is Arabic.
 - [Privacy policy](https://telawa.org/privacy): Privacy and data-handling policy.
+
+## Quran Video Skill files
+
+Plain-text and Markdown editions, served as static files with stable URLs and no JavaScript, authentication or cookies required:
+
+- Primary Skill: https://telawa.org/skills/quran-video/SKILL.md (also `skill.txt`)
+- Complete self-contained edition: https://telawa.org/skills/quran-video/complete-skill.md (also `complete-skill.txt`)
+- Machine-readable package description: https://telawa.org/skills/quran-video/metadata.json
+- Full package: https://telawa.org/skills/quran-video/telawa-quran-video-skill.zip
+- Changelog: https://telawa.org/skills/quran-video/CHANGELOG.md
+- Reference documents: `https://telawa.org/skills/quran-video/references/<name>.md` - quran-integrity, prohibited-practices, art-direction, visual-composition, cinematography, color-grading, background-selection, visual-styles, quranic-typography, translation-design, motion-design, transitions, audio-engineering, synchronization, social-media-standards, accessibility, export-standards, production-workflow, quality-assurance, troubleshooting.
+- Examples: `https://telawa.org/skills/quran-video/examples/prompts.md` and `.../examples/production-briefs.md`
+- Browsable HTML versions of every document live under https://telawa.org/skills/quran-video/references/ and `/examples/`.
+- Licence: free to use, copy, adapt and redistribute with attribution to Telawa.org.
 
 ## Social
 
