@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Copy, Check, RotateCcw, Volume2, Pause } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { parseRepeat, type Dua } from "@/lib/duas-data";
+import { parseRepeat, type Dua } from "@/lib/dua-types";
 import { useToast } from "@/hooks/use-toast";
 
 interface Props {

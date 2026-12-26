@@ -1,18 +1,9 @@
 import duasData from "@/data/duas.json";
+import { MERGED_DUA_CATEGORIES } from "./dua-merges";
+import type { Dua, DuaCategory } from "./dua-types";
 
-export interface Dua {
-  id: number;
-  arabic: string;
-  repeat: string;
-  reference: string;
-}
-
-export interface DuaCategory {
-  id: number;
-  title: string;
-  audioUrl: string;
-  duas: Dua[];
-}
+export { parseRepeat } from "./dua-types";
+export type { Dua, DuaCategory } from "./dua-types";
 
 export const duaCategories = duasData as DuaCategory[];
 
@@ -20,15 +11,6 @@ export function getDuaCategoryById(id: number): DuaCategory | undefined {
   return duaCategories.find((c) => c.id === id);
 }
 
-/**
- * Parses the "repeat" field which may be a number, "1", "3", "100"
- * or an Arabic descriptor.
- */
-export function parseRepeat(repeat: string): number {
-  const n = parseInt(repeat, 10);
-  if (!isNaN(n) && n > 0) return n;
-  return 1;
-}
 
 /**
  * A unique meta description for a dua category page.
@@ -67,3 +49,24 @@ export function duaCategoryDescription(cat: DuaCategory): string {
   }
   return `${head}: ${body}`;
 }
+
+export { MERGED_DUA_CATEGORIES };
+
+/** The category that now serves this id, or the id itself. */
+export function getDuaMergeTarget(id: number): number {
+  return MERGED_DUA_CATEGORIES[id] ?? id;
+}
+
+/** Categories folded into this one, in their original order. */
+export function getAbsorbedDuaCategories(id: number): DuaCategory[] {
+  return Object.entries(MERGED_DUA_CATEGORIES)
+    .filter(([, target]) => target === id)
+    .map(([source]) => getDuaCategoryById(Number(source)))
+    .filter((c): c is DuaCategory => Boolean(c))
+    .sort((a, b) => a.id - b.id);
+}
+
+/** Categories that still have their own URL. */
+export const visibleDuaCategories: DuaCategory[] = duaCategories.filter(
+  (c) => !(c.id in MERGED_DUA_CATEGORIES)
+);

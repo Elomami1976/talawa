@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import {
-  duaCategories,
   duaCategoryDescription,
+  getAbsorbedDuaCategories,
   getDuaCategoryById,
+  visibleDuaCategories,
 } from "@/lib/duas-data";
 import { buildCanonicalUrl } from "@/lib/seo";
 import { DuaCard, CategoryAudio } from "@/components/duas/dua-card";
@@ -22,7 +23,9 @@ export const dynamic = "force-static";
 export const revalidate = 86400;
 
 export async function generateStaticParams() {
-  return duaCategories.map((c) => ({ id: String(c.id) }));
+  // Merged categories have no page of their own; next.config.ts redirects
+  // them to the category that absorbed them.
+  return visibleDuaCategories.map((c) => ({ id: String(c.id) }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -41,6 +44,10 @@ export default async function DuaCategoryPage({ params }: Props) {
   const cat = getDuaCategoryById(parseInt(id, 10));
   if (!cat) notFound();
 
+  const absorbed = getAbsorbedDuaCategories(cat.id);
+  const total =
+    cat.duas.length + absorbed.reduce((n, a) => n + a.duas.length, 0);
+
   return (
     <main className="mx-auto max-w-2xl px-4 py-8 pb-24 md:pb-12" dir="rtl">
       <Link
@@ -57,7 +64,7 @@ export default async function DuaCategoryPage({ params }: Props) {
             {cat.title}
           </h1>
           <p className="text-sm text-muted-foreground">
-            {cat.duas.length} {cat.duas.length === 1 ? "ذكر" : "أذكار"}
+            {total} {total === 1 ? "ذكر" : "أذكار"}
           </p>
         </div>
         {cat.audioUrl && <CategoryAudio url={cat.audioUrl} title={cat.title} />}
@@ -68,6 +75,30 @@ export default async function DuaCategoryPage({ params }: Props) {
           <DuaCard key={dua.id} categoryId={cat.id} dua={dua} index={i} />
         ))}
       </div>
+
+      {/* Categories folded into this one. Each keeps its own heading and a
+          stable anchor, so the redirect from its old URL lands on the right
+          part of the page. */}
+      {absorbed.map((group) => (
+        <section key={group.id} id={`dua-${group.id}`} className="mt-10 scroll-mt-20">
+          <h2 className="text-xl font-bold tracking-tight mb-1">
+            {group.title}
+          </h2>
+          <p className="text-sm text-muted-foreground mb-4">
+            {group.duas.length} {group.duas.length === 1 ? "ذكر" : "أذكار"}
+          </p>
+          <div className="space-y-4">
+            {group.duas.map((dua, i) => (
+              <DuaCard
+                key={dua.id}
+                categoryId={group.id}
+                dua={dua}
+                index={i}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
     </main>
   );
 }

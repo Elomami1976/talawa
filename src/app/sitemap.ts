@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { RECITER_PROFILES } from "@/lib/reciters-data";
-import { duaCategories } from "@/lib/duas-data";
+import { visibleDuaCategories } from "@/lib/duas-data";
 import { APP_URL } from "@/lib/seo";
 import {
   getExampleDocs,
@@ -142,7 +142,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  const duaRoutes: MetadataRoute.Sitemap = duaCategories.map((c) => ({
+  const duaRoutes: MetadataRoute.Sitemap = visibleDuaCategories.map((c) => ({
     url: `${BASE_URL}/duas/${c.id}`,
     lastModified: LAST_MODIFIED,
     changeFrequency: "monthly" as const,

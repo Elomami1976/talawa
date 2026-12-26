@@ -1,3 +1,4 @@
+import { MERGED_DUA_CATEGORIES } from "./src/lib/dua-merges";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -33,6 +34,14 @@ const nextConfig: NextConfig = {
       { source: "/$/:path*", destination: "/", permanent: true },
       // Legacy URLs from a previous site (e.g. /singer-55.html).
       { source: "/singer-:id.html", destination: "/reciters", permanent: true },
+      // Dua categories folded into an adjacent category on 2026-12-26. Each
+      // points straight at its final destination - no chains. Keep these for
+      // at least a year.
+      ...Object.entries(MERGED_DUA_CATEGORIES).map(([from, to]) => ({
+        source: `/duas/${from}`,
+        destination: `/duas/${to}#dua-${from}`,
+        permanent: true,
+      })),
     ];
   },
   async headers() {
