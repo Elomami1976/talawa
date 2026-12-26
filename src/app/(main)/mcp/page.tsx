@@ -150,7 +150,30 @@ export default function McpPage() {
           <Download className="h-4 w-4 text-primary" />
           <a href="/developers" className="text-primary underline">REST API docs</a>
           <span className="text-muted-foreground">·</span>
+          <a href="/skills/quran-video" className="text-primary underline">Quran Video Skill</a>
+          <span className="text-muted-foreground">·</span>
           <a href={HOSTED_URL} className="text-primary underline">View server manifest</a>
+        </div>
+      </section>
+
+      {/* Also from Telawa */}
+      <section className="mb-12">
+        <h2 className="text-xl font-bold mb-4">Also for AI builders</h2>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <a href="/developers" className="block border rounded-lg p-4 hover:border-primary transition-colors">
+            <p className="font-semibold text-sm">Telawa REST API</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              The same data over plain HTTP - surahs, ayahs, translations,
+              tafsir, reciters, duas and qibla. No API key.
+            </p>
+          </a>
+          <a href="/skills/quran-video" className="block border rounded-lg p-4 hover:border-primary transition-colors">
+            <p className="font-semibold text-sm">Quran Video Skill</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              A free, model-agnostic instruction set for producing Quran videos
+              correctly - integrity rules, Arabic typography, sync and QA.
+            </p>
+          </a>
         </div>
       </section>
 

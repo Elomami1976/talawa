@@ -388,6 +388,21 @@ export default function DevelopersPage() {
           text, translations, tafsir, audio, duas, qibla and prayer times - all
           in one place. <strong>No API key required.</strong>
         </p>
+        <p className="text-sm text-muted-foreground mt-4">
+          Building for AI?{" "}
+          <Link href="/mcp" className="text-primary underline hover:no-underline">
+            Telawa MCP server
+          </Link>{" "}
+          exposes the same data as tools for ChatGPT, Claude and any MCP client,
+          and the{" "}
+          <Link
+            href="/skills/quran-video"
+            className="text-primary underline hover:no-underline"
+          >
+            Quran Video Skill
+          </Link>{" "}
+          documents how to produce Quran videos correctly.
+        </p>
       </div>
 
       {/* Feature cards */}

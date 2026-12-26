@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
-import { duaCategories, getDuaCategoryById } from "@/lib/duas-data";
+import {
+  duaCategories,
+  duaCategoryDescription,
+  getDuaCategoryById,
+} from "@/lib/duas-data";
 import { buildCanonicalUrl } from "@/lib/seo";
 import { DuaCard, CategoryAudio } from "@/components/duas/dua-card";
 
@@ -26,8 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = getDuaCategoryById(parseInt(id, 10));
   if (!cat) return {};
   return {
-    title: `${cat.title} - تلاوة`,
-    description: `${cat.title}: أذكار وأدعية مأثورة من كتاب حصن المسلم.`,
+    title: cat.title,
+    description: duaCategoryDescription(cat),
     alternates: { canonical: buildCanonicalUrl(`/duas/${cat.id}`) },
   };
 }

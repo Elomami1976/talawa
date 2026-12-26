@@ -6,7 +6,7 @@ import { buildCanonicalUrl } from "@/lib/seo";
 import { BookHeart, ChevronLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "الأذكار والأدعية - تلاوة",
+  title: "الأذكار والأدعية من حصن المسلم",
   description:
     "أذكار وأدعية المسلم اليومية من كتاب حصن المسلم، الواردة في الكتاب والسنة الصحيحة: أذكار الصباح والمساء، النوم، الصلاة، السفر وغيرها.",
   alternates: { canonical: buildCanonicalUrl("/duas") },

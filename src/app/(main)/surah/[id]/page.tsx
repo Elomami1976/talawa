@@ -72,8 +72,14 @@ type SurahMeta = {
  * Questions people actually type ("surah hashr in which para", "how many
  * verses in surah abasa", "is al-mulk meccan"). Every answer is derived from
  * the surah record, so nothing here is editorial guesswork.
+ *
+ * These render as visible on-page content only. There is deliberately no
+ * FAQPage JSON-LD: Google deprecated the FAQ rich result on 2026-05-07 and
+ * removed its documentation on 2026-06-15, so the markup can no longer
+ * produce a search appearance. The questions themselves still earn their
+ * place - they answer the exact phrasings people search for.
  */
-function faqJsonLd(surah: SurahMeta) {
+function surahFaq(surah: SurahMeta) {
   const qa: Array<[string, string]> = [
     [
       `How many verses are in Surah ${surah.nameEn}?`,
@@ -100,15 +106,7 @@ function faqJsonLd(surah: SurahMeta) {
     ]);
   }
 
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: qa.map(([question, answer]) => ({
-      "@type": "Question",
-      name: question,
-      acceptedAnswer: { "@type": "Answer", text: answer },
-    })),
-  };
+  return qa.map(([question, answer]) => ({ question, answer }));
 }
 
 function ordinal(n: number): string {
@@ -160,12 +158,6 @@ export default async function SurahPage({ params }: Params) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd(surah as SurahMeta)),
-        }}
       />
       <main className="mx-auto max-w-3xl px-4 py-8 pb-32 md:pb-16">
         {/* Header */}
@@ -237,11 +229,11 @@ export default async function SurahPage({ params }: Params) {
             Frequently asked questions
           </h2>
           <div className="space-y-4">
-            {faqJsonLd(surah as SurahMeta).mainEntity.map((q) => (
-              <div key={q.name}>
-                <h3 className="text-[15px] font-semibold mb-1">{q.name}</h3>
+            {surahFaq(surah as SurahMeta).map((q) => (
+              <div key={q.question}>
+                <h3 className="text-[15px] font-semibold mb-1">{q.question}</h3>
                 <p className="text-[15px] leading-relaxed text-muted-foreground">
-                  {q.acceptedAnswer.text}
+                  {q.answer}
                 </p>
               </div>
             ))}

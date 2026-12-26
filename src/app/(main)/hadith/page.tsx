@@ -4,7 +4,7 @@ import { HadithSearchClient } from "@/components/hadith/hadith-search-client";
 import { buildCanonicalUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "التحقّق من صحة الحديث | Hadith Authenticity Check - تلاوة",
+  title: "التحقّق من صحة الحديث - درجة الحديث ومصدره",
   description:
     "تحقّق من صحة الأحاديث النبوية عبر الموسوعة الحديثية للدرر السنية: ابحث عن أي حديث لتعرف درجته (صحيح، حسن، ضعيف، موضوع) ومخرِّجه والكتاب الذي ورد فيه.",
   alternates: { canonical: buildCanonicalUrl("/hadith") },

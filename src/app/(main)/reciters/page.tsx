@@ -7,9 +7,9 @@ export const dynamic = "force-static";
 export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: "Quran Reciters - Biographies | telawa",
+  title: "Listen to the Quran by Reciter - 10 Full Recitations",
   description:
-    "Biographies of the world's most beloved Quran reciters: Yasser Al-Dosari, Maher Al-Muaiqly, Saad Al-Ghamdi, Abu Baker Ash-Shaatree, and Mohamed Siddiq Al-Minshawi - in English and Arabic.",
+    "Listen to the complete Holy Quran recited by Yasser Al-Dosari, Maher Al-Muaiqly, Saad Al-Ghamdi, Mishary Rashid Alafasy, Abdul Basit and more - all 114 surahs, free, with Arabic text and translation.",
   keywords: [
     "Quran reciters",
     "Quran biography",
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: buildCanonicalUrl("/reciters"),
-    title: "Quran Reciters - Biographies",
+    title: "Listen to the Quran by Reciter",
     description:
-      "Read about the world's most beloved Quran reciters in English and Arabic.",
+      "Listen to all 114 surahs recited by the world's most beloved Quran reciters - free, no sign-up.",
   },
 };
 
@@ -39,11 +39,12 @@ export default function RecitersIndexPage() {
           قُرّاء القرآن الكريم · Quran Reciters
         </p>
         <h1 className="text-3xl md:text-4xl font-bold text-primary">
-          Reciters Biographies
+          Listen to the Quran by Reciter
         </h1>
         <p className="text-muted-foreground mt-3 max-w-2xl mx-auto">
-          Get to know the voices behind the recitations. Each profile is
-          available in English and Arabic.
+          Hear the complete Quran in the voice you love. Every reciter has all
+          114 surahs, free and with no sign-up - plus a profile in English and
+          Arabic.
         </p>
       </header>
 

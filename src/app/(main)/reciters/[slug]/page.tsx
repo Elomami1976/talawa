@@ -3,13 +3,39 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { RECITER_PROFILES, getReciterBySlug } from "@/lib/reciters-data";
-import { POPULAR_SURAHS } from "@/lib/constants";
+import { DEFAULT_RECITERS, POPULAR_SURAHS } from "@/lib/constants";
+import { prisma } from "@/lib/prisma";
 import { buildCanonicalUrl, generateBreadcrumbJsonLd } from "@/lib/seo";
+import { plainArabicName } from "@/lib/utils";
+import {
+  ReciterPlayer,
+  type PlayerSurah,
+} from "@/components/reciters/reciter-player";
 
 /**
- * Fully static reciter profile pages. No API calls.
- * Generates a page per slug at build time.
+ * Fully static reciter profile pages. The surah list is read from the
+ * database at build time, not at request time, so the page stays prerendered.
  */
+
+/** Continuous full-surah recordings for this reciter, if any exist. */
+function fullSurahBase(identifier: string): string | undefined {
+  return DEFAULT_RECITERS.find((r) => r.identifier === identifier)
+    ?.fullSurahBaseUrl;
+}
+
+async function getPlayerSurahs(): Promise<PlayerSurah[]> {
+  const rows = await prisma.surah.findMany({
+    select: { id: true, nameEn: true, nameAr: true },
+    orderBy: { id: "asc" },
+  });
+  // nameAr carries decorative prefixes in the source data; strip them so the
+  // picker shows the bare surah name.
+  return rows.map((r) => ({
+    id: r.id,
+    nameEn: r.nameEn,
+    nameAr: plainArabicName(r.nameAr),
+  }));
+}
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -31,7 +57,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   // Search intent for a reciter's name is overwhelmingly "let me hear them",
   // not "let me read a CV". The title leads with the recitation and keeps the
   // Arabic name out of it so the useful words survive Google's ~60 char cut.
-  const title = `${reciter.nameEn} - Full Quran Recitation & Biography`;
+  const title = `${reciter.nameEn} - Listen to the Full Quran Recitation`;
   const description = `Listen to ${reciter.nameEn} (${reciter.nameAr}) recite all 114 surahs of the Holy Quran, free and with no sign-up. ${reciter.taglineEn}`;
   const url = buildCanonicalUrl(`/reciters/${reciter.slug}`);
 
@@ -106,6 +132,9 @@ export default async function ReciterPage({ params }: Params) {
   const { slug } = await params;
   const reciter = getReciterBySlug(slug);
   if (!reciter) notFound();
+
+  const audioBase = fullSurahBase(reciter.identifier);
+  const playerSurahs = audioBase ? await getPlayerSurahs() : [];
 
   const ld = jsonLd(reciter);
   const breadcrumbLd = generateBreadcrumbJsonLd([
@@ -206,14 +235,25 @@ export default async function ReciterPage({ params }: Params) {
       </div>
 
       {/* Listen - the reason most people searched this name in the first
-          place. Also seeds internal links into the surah pages. */}
-      <section className="mt-10 rounded-2xl border bg-card p-6 md:p-8 shadow-sm">
+          place. The audio is on this page; the surah links below stay as
+          internal links for readers who want the text alongside. */}
+      {audioBase && (
+        <div className="mt-10">
+          <ReciterPlayer
+            reciterName={reciter.nameEn}
+            baseUrl={audioBase}
+            surahs={playerSurahs}
+          />
+        </div>
+      )}
+
+      <section className="mt-6 rounded-2xl border bg-card p-6 md:p-8 shadow-sm">
         <h2 className="text-xl md:text-2xl font-bold mb-2">
-          Listen to {reciter.nameEn}
+          Read along with {reciter.nameEn}
         </h2>
         <p className="text-sm text-muted-foreground mb-6">
-          Play any of the 114 surahs recited by {reciter.nameEn} - free, with
-          Arabic text, transliteration and translation alongside the audio.
+          Open any surah to follow the Arabic text, transliteration and
+          translation while {reciter.nameEn} recites.
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 mb-6">
